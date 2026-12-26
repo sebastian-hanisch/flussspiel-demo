@@ -72,10 +72,10 @@ def test_math_expander_starts_with_a_reading_aid_and_a_symbol_table():
     assert text.index("**Lesehilfe.**") < text.index("$$v(S) = \\max")
 
 
-def test_literature_lines_have_authors_year_journal_and_pages():
+def test_literature_lines_have_authors_year_and_a_place_to_look():
     assert len(LITERATUR) == 3
     for line in LITERATUR:
-        assert re.search(r"\(19\d\d\)", line) and re.search(r"\d{3}[–-]\d{3}", line)
+        assert re.search(r"\((19|20)\d\d\)", line) and re.search(r"\d{2,3}[–-]\d{2,3}|Abschnitt \d", line)
 
 
 # --------------------------------------------------------------------------- Handzahlen der Tabelle „Drei Kanten“ gegen die Rechnung

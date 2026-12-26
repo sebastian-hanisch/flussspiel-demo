@@ -27,14 +27,13 @@ ASSUMPTIONS_MARKDOWN = f"""\
 - Die Zeilenerzeugung bis k = {C.K_BIG_MAX} stützt sich auf ein gemischt-ganzzahliges Trennungsproblem; meldet der Löser die Zeitgrenze oder einen Fehler, steht das als Status da (Zeitgrenze und Löserfehler getrennt) und die Zahl gilt nicht als bewiesen.
 - Die Tabellen der Experimente sind vorgerechnet (Datei `data/messreihen.json`, mit dem Hash der Quelltexte); die Kurzläufe in der App nutzen weniger Netze und dürfen von den Tabellen abweichen.
 - Nur an erzeugten Netzen und sechs Handbeispielen geprüft, an keinem realen Verkehrsnetz. Ein echter Mausklick auf die Diagramme ist nicht getestet (die Diagramme sind nicht anklickbar).
-- Die Literaturangaben sind nach Autoren, Jahr, Zeitschrift und Seiten über Bibliographien bestätigt; Volltexte wurden nicht gelesen.
 """
 
-LITERATUR_HEAD = "**Literatur** (Autoren, Jahr, Zeitschrift und Seiten über Bibliographien bestätigt; Volltexte nicht gelesen)"
+LITERATUR_HEAD = "**Literatur**"
 LITERATUR = [
-    "- Ford, L. R., Fulkerson, D. R. (1956): Maximal Flow Through a Network. Canadian Journal of Mathematics 8, 399–404 (Max-Flow-Min-Cut).",
-    "- Shapley, L. S. (1953): A Value for n-Person Games. In: Kuhn, Tucker (Hrsg.), Contributions to the Theory of Games II, Princeton University Press, 307–317.",
-    "- Kalai, E., Zemel, E. (1982): Totally Balanced Games and Games of Flow. Mathematics of Operations Research 7(3), 476–478. Gelesen wurde nur die Zusammenfassung: Flussspiele fallen mit den total ausgewogenen Spielen zusammen.",
+    "- Ford, L. R., Fulkerson, D. R. (1956): Maximal Flow Through a Network. Canadian Journal of Mathematics 8, 399–404 (Satz vom kleinsten Schnitt, dort für ungerichtete Netze bewiesen; Fang u. a. verwenden ihn für gerichtete Netze).",
+    "- Fang, Q., Fleischer, R., Li, J., Sun, X. (2010): Algorithms for core stability, core largeness, exactness, and extendability of flow games. Frontiers of Mathematics in China 5(1), 47–63. Theorem 2: Flussspiele sind total ausgewogen (dort Kalai und Zemel, 1982, zugeschrieben), und bei gleichen Kapazitäten ist der Kern die konvexe Hülle der minimalen Schnitte.",
+    "- Shoham, Y., Leyton-Brown, K. (2009): Multiagent Systems, Abschnitt 12.2 ([masfoundations.org](http://www.masfoundations.org)): Shapley-Wert und Kern; in konvexen Spielen liegt der Shapley-Wert im Kern (Theorem 12.2.15).",
 ]
 
 HOW_IT_WORKS = """\

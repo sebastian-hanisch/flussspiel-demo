@@ -69,7 +69,7 @@ Nachrechenbar im Repo: `python tools/orakel_lauf.py` (rund 15 Sekunden) prüft a
 |---|---|---|
 | H1 | Der Kern ist nie leer, auch in allen Teilspielen | Ja: Schnitt-Auszahlung (Max-Flow-Min-Cut) und 0 leere Kerne in 3 776 Teilspielen |
 | H2 | Schnitt-Auszahlungen minimaler Schnitte liegen im Kern | Ja: Orakel und Eigenschaftstest (`tests/test_properties.py`) |
-| H3 | Bei Einheitskapazität ist der Kern die Hülle der minimalen Schnitte, sonst größer | In den getesteten Richtungen bei Einheitskapazität Kern gleich Hülle (100 %), bei ungleichen Kapazitäten meist größer (Gleichheit in 24 % bzw. 19 % der Netze; Experiment 2). Für Einheitskapazität ist das ein bekannter Satz (nicht im Volltext geprüft) |
+| H3 | Bei Einheitskapazität ist der Kern die Hülle der minimalen Schnitte, sonst größer | In den getesteten Richtungen bei Einheitskapazität Kern gleich Hülle (100 %), bei ungleichen Kapazitäten meist größer (Gleichheit in 24 % bzw. 19 % der Netze; Experiment 2). Für Einheitskapazität ist das bekannt (Fang, Fleischer, Li, Sun 2010, Theorem 2) |
 | H4 | Überzählige Kante ⇒ Shapley-Wert außerhalb des Kerns | Ja: Beweis in der App, 0 Gegenfälle in 4 472 Netzen und im Eigenschaftstest |
 | H5 | Der Anteil „Shapley im Kern“ fällt mit k auf 0 | Der Anteil fällt mit k stark: im Zufalls-DAG 0 % ab k = 10 bzw. 8, in den beiden anderen Netzformen bis k = 12 auf höchstens 9 % (nicht gesichert monoton) |
 | H6 | Flussspiele haben den Shapley-Wert meist im Kern (Plan: 75 %) | Nein für die Zufallsnetze dieser Demo ab k = 4 bis 5; die 75 % der Vormessung sind vermutlich durch Nullspieler (kleine wirksame Kantenzahl) erklärt, nicht nachgerechnet, siehe unten |
@@ -122,7 +122,6 @@ Nachrechenbar im Repo: `python tools/orakel_lauf.py` (rund 15 Sekunden) prüft a
 - Die Zeilenerzeugung bis k = 40 stützt sich auf ein gemischt-ganzzahliges Trennungsproblem; meldet der Löser die Zeitgrenze oder einen Fehler, steht das als Status da (Zeitgrenze und Löserfehler getrennt) und die Zahl gilt nicht als bewiesen.
 - Die Tabellen der Experimente sind vorgerechnet (Datei `data/messreihen.json`, mit dem Hash der Quelltexte); die Kurzläufe in der App nutzen weniger Netze und dürfen von den Tabellen abweichen.
 - Nur an erzeugten Netzen und sechs Handbeispielen geprüft, an keinem realen Verkehrsnetz. Ein echter Mausklick auf die Diagramme ist nicht getestet (die Diagramme sind nicht anklickbar).
-- Die Literaturangaben sind nach Autoren, Jahr, Zeitschrift und Seiten über Bibliographien bestätigt; Volltexte wurden nicht gelesen.
 
 ## Tests
 
