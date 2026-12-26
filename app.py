@@ -119,6 +119,17 @@ Weiter unten: die Reiter, die Abschnitte **🔬 Experiment**, **🚧 Wo die Anna
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/wem-gehoert-der-fluss-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Die Strecken eines Netzes gehören verschiedenen Betrieben. Jede Gruppe von Betrieben kann mit ihren eigenen Strecken eine bestimmte Menge vom Start zum Ziel bringen. Die Demo fragt, wie man den Erlös aller so teilt, dass keine Gruppe allein besser führe. Solche Aufteilungen bilden den **Kern**, und eine davon liefert die engste Stelle des Netzes. Der **Shapley-Wert** teilt nach dem durchschnittlichen Beitrag und verfehlt den Kern sicher, wenn eine Strecke überzählig ist. Die Demo zeigt das an Netzbildern, zählt nach und prüft, was ein Ausbau ändert. **Alle Netze sind erfunden.**
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/wem-gehoert-der-fluss-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert Flussspiel", expanded=True):
     st.markdown(X.HOW_IT_WORKS)
 
@@ -441,6 +452,23 @@ with st.expander("⚠️ Annahmen, Grenzen und bekannte Probleme"):
     st.markdown(X.ASSUMPTIONS_MARKDOWN)
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/wem-gehoert-der-fluss-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben ist ein Netz mit Kanten, jede mit einem Besitzer und einer Kapazität. Gesucht ist für jede Gruppe ihr größter Fluss und eine Aufteilung des Gesamtwerts, die keine Gruppe schlechterstellt als ihr eigener Fluss.
+
+| Symbol | Bedeutung |
+|---|---|
+| $E$ | Menge der Kanten; jede Kante ist ein Spieler |
+| $c_e$ | Kapazität der Kante $e$ |
+| $v(S)$ | Wert der Koalition $S$: ihr größter Fluss |
+| $x(S)$ | Summe der Zahlungen an die Koalition $S$ |
+| $\varphi_i$ | Shapley-Wert der Kante $i$ |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/wem-gehoert-der-fluss-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Lesehilfe.** Gegeben ist ein Netz mit Kanten, jede mit Besitzer und Kapazität. Gesucht ist für jede Gruppe von Besitzern der größte Fluss, den sie allein durchsetzt, und

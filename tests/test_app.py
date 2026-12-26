@@ -34,7 +34,7 @@ def test_app_loads_without_exception_and_has_the_required_sections():
     subheads = [s.value for s in at.subheader]
     assert sum(1 for s in subheads if s.startswith("🔬")) == 5 and any(s.startswith("🚧") for s in subheads)
     labels = {e.label for e in at.expander}
-    assert {"📐 Mathematische Formulierung", "⚠️ Annahmen, Grenzen und bekannte Probleme", "So funktioniert Flussspiel"} <= labels
+    assert {"📐 Mathematische Formulierung", "⚠️ Annahmen, Grenzen und bekannte Probleme", "So funktioniert Flussspiel", "💬 In einfachen Worten"} <= labels
     assert len(at.tabs) == 5
 
 

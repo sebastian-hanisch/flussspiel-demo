@@ -36,7 +36,7 @@ def test_app_has_the_required_sections_in_order():
     at = _app()
     labels = [e.label for e in at.expander]
     assert labels.index("⚠️ Annahmen, Grenzen und bekannte Probleme") < labels.index("📐 Mathematische Formulierung")
-    assert labels[0] == "So funktioniert Flussspiel"
+    assert labels[:2] == ["💬 In einfachen Worten", "So funktioniert Flussspiel"]
     assert any(m.value.startswith("## ❓ Kernfrage") for m in at.markdown)
 
 
